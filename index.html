@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crewly.id - Solusi Rekrutmen Profesional | Agency Pekerja Terbaik</title>
+    
+    <!-- SEO & Metadata -->
+    <meta name="description" content="Crewly.id - Agency rekrutmen profesional untuk menemukan talenta terbaik di berbagai bidang: Digital Marketing, Chef, Barista, IT, dan lainnya. Cepat, mudah, dan terkurasi.">
+    <meta name="keywords" content="Crewly.id, agency pekerja, rekrutmen, job hiring, digital marketing, chef, barista, kasir, IT, lowongan kerja">
+    <link rel="icon" href="https://placehold.co/16x16/1A1A1A/FFFFFF?text=CR" type="image/x-icon">
+
+    <!-- Open Graph (for social sharing) -->
+    <meta property="og:title" content="Crewly.id - Solusi Rekrutmen Profesional">
+    <meta property="og:description" content="Temukan tim terbaik Anda dengan Crewly.id, layanan rekrutmen cepat dan terkurasi.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.crewly.id">
+    <meta property="og:image" content="https://placehold.co/1200x630/1A1A1A/FFFFFF?text=CREWLY.ID">
+
+    <!-- JSON-LD Schema Markup for Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Crewly.id",
+      "url": "https://www.crewly.id",
+      "logo": "https://placehold.co/600x60/1A1A1A/FFFFFF?text=Crewly.id+Logo",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+6285717377589",
+        "contactType": "customer service"
+      },
+      "sameAs": [
+        "https://www.instagram.com/crewly.id",
+        "https://www.facebook.com/Crewly.id",
+        "https://www.linkedin.com/company/crewlyid"
+      ]
+    }
+    </script>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Tailwind Configuration */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'crewly-dark': '#1A1A1A',
+                        'crewly-primary': '#FFFFFF',
+                        'crewly-accent': '#C0C0C0', /* Subtle silver/light grey accent */
+                        'crewly-contrast': '#333333', /* Slightly lighter black for depth */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    keyframes: {
+                        scroll: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        spin: {
+                            to: { transform: 'rotate(360deg)' },
+                        }
+                    },
+                    animation: {
+                        'scrolling-text': 'scroll 30s linear infinite',
+                        'spin-slow': 'spin 1.5s linear infinite',
+                    }
+                }
+            }
+        }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Parallax Effect - Use scroll on small screens for better mobile support */
+        .hero-parallax {
+            background-image: url('https://placehold.co/1920x800/1A1A1A/FFFFFF?text=Crewly.id+Agency+Pekerja');
+            background-attachment: scroll; 
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            transition: all 0.3s ease-out;
+        }
+
+        /* Responsive Parallax Adjustment */
+        @media (min-width: 1024px) {
+            .hero-parallax {
+                background-attachment: fixed;
+            }
+        }
+
+        /* Horizontal Profile Scroll Snapping for smoother experience */
+        .snap-container {
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch; /* iOS smooth scrolling */
+        }
+        .snap-item {
+            scroll-snap-align: start;
+        }
+
+        /* Marquee customization */
+        .marquee-content {
+            white-space: nowrap;
+            display: inline-block;
+            padding-right: 1rem; /* Space between loops */
+        }
+        
+        /* Custom Button Styles (Non-uniform colors) */
+        .btn-primary {
+            background-color: #1A1A1A; /* Crewly Dark */
+            color: #FFFFFF;
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-primary:hover {
+            background-color: #333333; /* Contrast Dark */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            border: 2px solid #1A1A1A;
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-secondary:hover {
+            background-color: #F0F0F0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, #1A1A1A 0%, #333333 100%);
+            color: #FFFFFF;
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-accent:hover {
+            background: linear-gradient(135deg, #333333 0%, #1A1A1A 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-crewly-dark">
+
+    <!-- Header (Navbar) -->
+    <header id="navbar" class="fixed top-2 left-1/2 -translate-x-1/2 w-[98%] lg:w-[80%] z-50 transition-all duration-300">
+        <nav class="flex justify-between items-center bg-white shadow-xl p-3 lg:p-6 rounded-3xl border border-crewly-accent/50">
+            <h1 class="text-xl lg:text-3xl font-extrabold text-crewly-dark tracking-tighter">Crewly.id</h1>
+            <!-- TOMBOL HEADER: Menggunakan style btn-secondary -->
+            <button id="cta-header" class="px-4 py-2 lg:px-6 lg:py-3 btn-secondary text-sm lg:text-base font-semibold rounded-2xl shadow-lg">
+                Cari Pekerja
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Hero Action with Parallax -->
+        <section id="hero" class="hero-parallax h-[90vh] lg:h-[85vh] flex items-center justify-center pt-24" data-speed="0.5">
+            <div class="text-center p-6 mx-4 bg-crewly-dark/70 backdrop-blur-sm rounded-xl max-w-2xl shadow-2xl">
+                <h2 class="text-3xl lg:text-6xl font-extrabold text-white mb-4 leading-tight">
+                    Temukan Tim Terbaik Anda,<br> Tanpa Ribet.
+                </h2>
+                <p class="text-crewly-accent mb-8 text-base lg:text-xl">
+                    Crewly.id menyediakan talenta terkurasi untuk segala kebutuhan bisnis Anda.
+                </p>
+                <!-- TOMBOL HERO: Menggunakan style btn-secondary terbalik (putih) -->
+                <button id="cta-hero" class="inline-block w-full sm:w-auto px-10 py-4 text-lg font-bold bg-white text-crewly-dark rounded-xl hover:bg-crewly-accent transition duration-300 transform hover:scale-105 shadow-xl">
+                    Rekrut Sekarang Juga
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. Profile Action (Horizontal Parallax Scroll) -->
+        <section id="profiles" class="py-16 lg:py-32 bg-white">
+            <div class="container mx-auto px-4">
+                <h3 class="text-3xl lg:text-4xl font-bold text-center mb-10 lg:mb-16">Talenta Pilihan Kami</h3>
+            </div>
+            
+            <div id="profile-scroll-container" class="snap-container flex overflow-x-scroll pb-6 lg:pb-12 space-x-4 lg:space-x-10 px-4 scrollbar-hide">
+                
+                <!-- Profile Card Template -->
+                <script>
+                    const profilesData = [
+                        { name: "Rizky (DM)", job: "Digital Marketing Specialist", age: 24, degree: "Teknik Informatika", img: "https://placehold.co/300x400/D3D3D3/1A1A1A?text=Digital+Marketing", offset: 0 },
+                        { name: "Maya (Chef)", job: "Executive Chef", age: 28, degree: "Tata Boga", img: "https://placehold.co/300x400/1A1A1A/FFFFFF?text=Chef+Pastry", offset: 100 },
+                        { name: "Bagas (IT)", job: "IT Support & Analyst", age: 22, degree: "Sistem Informasi", img: "https://placehold.co/300x400/D3D3D3/1A1A1A?text=IT+Support", offset: 200 },
+                        { name: "Santi (Barista)", job: "Senior Barista", age: 25, degree: "Manajemen Bisnis", img: "https://placehold.co/300x400/1A1A1A/FFFFFF?text=Barista+Pro", offset: 300 },
+                    ];
+
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const container = document.getElementById('profile-scroll-container');
+                        
+                        // Check if the container has already been populated
+                        if (container.children.length > 1) return; 
+
+                        profilesData.forEach(profile => {
+                            const card = document.createElement('div');
+                            card.className = 'snap-item flex-shrink-0 w-64 lg:w-96';
+                            
+                            const isDark = profile.job.includes('Chef') || profile.job.includes('Barista'); // Example of alternating style
+                            const cardClass = isDark 
+                                ? 'bg-white text-crewly-dark border border-crewly-accent/50 p-6 rounded-3xl shadow-xl transform transition duration-500 profile-card'
+                                : 'bg-crewly-dark text-white p-6 rounded-3xl shadow-xl transform transition duration-500 profile-card';
+                            
+                            const textColor = isDark ? 'text-crewly-dark' : 'text-crewly-accent';
+                            const badgeBg = isDark ? 'bg-crewly-dark text-white' : 'bg-white text-crewly-dark';
+
+                            card.innerHTML = `
+                                <div class="${cardClass}" data-offset="${profile.offset}">
+                                    <img src="${profile.img}" alt="Profile ${profile.name}" class="w-full h-64 lg:h-72 object-cover rounded-xl mb-4 grayscale hover:grayscale-0 transition duration-500">
+                                    <h4 class="text-xl lg:text-2xl font-bold">${profile.name}</h4>
+                                    <p class="${textColor} text-sm">Usia: ${profile.age} | Lulusan: ${profile.degree}</p>
+                                    <span class="inline-block mt-2 px-3 py-1 text-xs ${badgeBg} rounded-full">${profile.job}</span>
+                                    <!-- TOMBOL FIND CREW SPESIFIK: Menggunakan style btn-accent -->
+                                    <button class="mt-4 w-full px-4 py-2 btn-accent text-sm font-semibold rounded-xl find-crew-btn" data-talenta="${profile.name}">
+                                        Find ${profile.name.split(' ')[0]} Crew
+                                    </button>
+                                </div>
+                            `;
+                            container.appendChild(card);
+                        });
+                        
+                        // Add spacer
+                        const spacer = document.createElement('div');
+                        spacer.className = 'flex-shrink-0 w-4';
+                        container.appendChild(spacer);
+                        
+                        // Attach listeners for new dynamic buttons
+                        document.querySelectorAll('.find-crew-btn').forEach(button => {
+                            button.addEventListener('click', (e) => {
+                                const talentaName = e.currentTarget.getAttribute('data-talenta');
+                                const specificWAMessage = `Halo Crewly.id, saya tertarik untuk merekrut talenta dengan kualifikasi seperti *${talentaName}*. Mohon informasinya mengenai proses dan biaya untuk posisi ini. Terima kasih.`;
+                                openWhatsApp(specificWAMessage);
+                            });
+                        });
+                    });
+                </script>
+                
+            </div>
+        </section>
+
+        <!-- 3. Staggered Grid Section - Design Enhanced -->
+        <section class="py-16 lg:py-32 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <h3 class="text-3xl lg:text-4xl font-bold text-center mb-4">Rekrutmen Berkelas</h3>
+                <p class="text-center text-lg text-crewly-dark/70 mb-12 max-w-2xl mx-auto">
+                    Kami menerapkan proses seleksi multi-tahap yang ketat, menjamin setiap talenta yang Anda dapatkan adalah yang terbaik di bidangnya.
+                </p>
+                
+                <!-- Staggered Grid: Ensure one column on mobile -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                    <!-- Image 1: Slightly lifted on desktop, normal on mobile -->
+                    <div class="md:mt-[-4rem] transition-all duration-500 transform hover:scale-[1.01] rounded-3xl overflow-hidden shadow-2xl relative">
+                        <img src="https://placehold.co/900x700/D3D3D3/1A1A1A?text=Proses+Seleksi+Ketiga" alt="Staggered Image 1" class="w-full h-auto object-cover rounded-3xl">
+                        <div class="absolute bottom-0 left-0 right-0 bg-crewly-dark/70 text-white p-4 lg:p-6 rounded-b-3xl">
+                             <p class="text-lg font-semibold">Tahap 1: Verifikasi dan Pelatihan Awal</p>
+                        </div>
+                    </div>
+                    <!-- Image 2: Normal position -->
+                    <div class="transition-all duration-500 transform hover:scale-[1.01] rounded-3xl overflow-hidden shadow-2xl relative">
+                        <img src="https://placehold.co/900x700/1A1A1A/FFFFFF?text=Wawancara+Eksklusif" alt="Staggered Image 2" class="w-full h-auto object-cover rounded-3xl">
+                        <div class="absolute bottom-0 left-0 right-0 bg-crewly-dark/70 text-white p-4 lg:p-6 rounded-b-3xl">
+                             <p class="text-lg font-semibold">Tahap 2: Wawancara Eksklusif dan Penempatan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Pricing Section -->
+        <section id="pricing" class="py-16 lg:py-32 bg-white">
+            <div class="container mx-auto px-4 text-center max-w-4xl">
+                <h3 class="text-3xl lg:text-4xl font-bold mb-4">Investasi Talenta Unggul</h3>
+                <p class="text-base lg:text-lg text-crewly-dark/70 mb-8">
+                    Dapatkan layanan lengkap kami, termasuk pelatihan khusus, rekrutmen mendalam, dan proses *job hiring* yang efisien.
+                </p>
+                <div class="inline-block p-6 lg:p-12 btn-accent text-white rounded-3xl shadow-2xl transform hover:scale-[1.05] transition duration-500">
+                    <p class="text-xl lg:text-3xl font-light mb-2">Biaya Kontrak Jasa Kami</p>
+                    <p class="text-4xl lg:text-7xl font-extrabold">Rp 5 Juta<span class="text-crewly-accent text-2xl lg:text-3xl font-medium">/Tahun</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Recruitment Form - Added Location Field -->
+        <section id="recruitment-form" class="py-16 lg:py-32 bg-gray-100">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <h3 class="text-3xl lg:text-4xl font-bold text-center mb-10">Formulir Rekrut Pekerja</h3>
+                <form id="crewly-form" class="bg-white p-6 lg:p-12 rounded-3xl shadow-xl space-y-6 border border-crewly-accent/50">
+                    
+                    <!-- SECTION 1: Company Contact Details -->
+                    <h4 class="text-xl font-semibold mb-4 border-b pb-2">Detail Kontak Perusahaan</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="nama_perusahaan" class="block text-sm font-medium text-crewly-dark">Nama Perusahaan</label>
+                            <input type="text" id="nama_perusahaan" name="nama_perusahaan" required class="mt-1 block w-full border border-crewly-accent rounded-xl shadow-sm p-3 focus:ring-crewly-dark focus:border-crewly-dark">
+                        </div>
+                        <div>
+                            <label for="email_perusahaan" class="block text-sm font-medium text-crewly-dark">Email Perusahaan</label>
+                            <input type="email" id="email_perusahaan" name="email_perusahaan" required class="mt-1 block w-full border border-crewly-accent rounded-xl shadow-sm p-3 focus:ring-crewly-dark focus:border-crewly-dark">
+                        </div>
+                        <div>
+                            <label for="kontak" class="block text-sm font-medium text-crewly-dark">Kontak (WA Aktif)</label>
+                            <input type="tel" id="kontak" name="kontak" required class="mt-1 block w-full border border-crewly-accent rounded-xl shadow-sm p-3 focus:ring-crewly-dark focus:border-crewly-dark">
+                        </div>
+                        <div>
+                            <label for="nama_pemilik" class="block text-sm font-medium text-crewly-dark">Nama Pemilik/PIC</label>
+                            <input type="text" id="nama_pemilik" name="nama_pemilik" required class="mt-1 block w-full border border-crewly-accent rounded-xl shadow-sm p-3 focus:ring-crewly-dark focus:border-crewly-dark">
+                        </div>
+                    </div>
+                    
+                    <!-- NEW FIELD: Lokasi Perusahaan -->
+                    <div>
+                        <label for="lokasi_perusahaan" class="block text-sm font-medium text-crewly-dark">Lokasi Perusahaan (Kota/Provinsi)</label>
+                        <input type="text" id="lokasi_perusahaan" name="lokasi_perusahaan" placeholder="Contoh: Jakarta Selatan, DKI Jakarta" required class="mt-1 block w-full border border-crewly-accent rounded-xl shadow-sm p-3 focus:ring-crewly-dark focus:border-crewly-dark">
+                    </div>
+
+
+                    <!-- SECTION 2: Job Criteria -->
+                    <h4 class="text-xl font-semibold mb-4 border-b pb-2 pt-6">Kriteria Pekerjaan</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="kategori" class="block text-sm font-medium text-crewly-dark">Kategori Pekerjaan</label>
+                            <select id="kategori" name="kategori" required class="mt-1 block w-full border border-crewly-accent rounded-xl shadow-sm p-3 focus:ring-crewly-dark focus:border-crewly-dark bg-white">
+                                <option value="">-- Pilih Kategori --</option>
+                                <option value="Haircut">Haircut</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Digital Marketing">Digital Marketing</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Kasir">Kasir</option>
+                                <option value="Editor">Editor</option>
+                                <option value="IT">IT</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Chef">Chef</option>
+                                <option value="Barista">Barista</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="lulusan" class="block text-sm font-medium text-crewly-dark">Minimum Lulusan</label>
+                            <select id="lulusan" name="lulusan" required class="mt-1 block w-full border border-crewly-accent rounded-xl shadow-sm p-3 focus:ring-crewly-dark focus:border-crewly-dark bg-white">
+                                <option value="">-- Pilih Tingkat Pendidikan --</option>
+                                <option value="SD">SD</option>
+                                <option value="SMP">SMP</option>
+                                <option value="SMA/SMK">SMA/SMK (Sederajat)</option>
+                                <option value="D1">D1</option>
+                                <option value="D2">D2</option>
+                                <option value="D3">D3</option>
+                                <option value="D4">D4</option>
+                                <option value="S1/Sarjana">S1/Sarjana</option>
+                                <option value="S2/Magister">S2/Magister</option>
+                                <option value="S3/Doktor">S3/Doktor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="sm:col-span-1">
+                            <label class="block text-sm font-medium text-crewly-dark mb-1">Gender</label>
+                            <div class="flex space-x-4">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="Pria" required class="form-radio text-crewly-dark border-crewly-accent focus:ring-crewly-dark">
+                                    <span class="ml-2 text-crewly-dark">Pria</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="Wanita" required class="form-radio text-crewly-dark border-crewly-accent focus:ring-crewly-dark">
+                                    <span class="ml-2 text-crewly-dark">Wanita</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="jumlah_dibutuhkan" class="block text-sm font-medium text-crewly-dark">Jumlah yang Dibutuhkan</label>
+                            <input type="number" id="jumlah_dibutuhkan" name="jumlah_dibutuhkan" min="1" required class="mt-1 block w-full border border-crewly-accent rounded-xl shadow-sm p-3 focus:ring-crewly-dark focus:border-crewly-dark">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="gaji_nominal" class="block text-sm font-medium text-crewly-dark">Nominal Gaji yang Ditawarkan (IDR/Bulan)</label>
+                        <input type="number" id="gaji_nominal" name="gaji_nominal" min="0" placeholder="Contoh: 5000000" required class="mt-1 block w-full border border-crewly-accent rounded-xl shadow-sm p-3 focus:ring-crewly-dark focus:border-crewly-dark">
+                    </div>
+
+                    <div>
+                        <label for="fasilitas" class="block text-sm font-medium text-crewly-dark">Fasilitas yang Ditawarkan (Pisahkan dengan koma)</label>
+                        <textarea id="fasilitas" name="fasilitas" rows="3" placeholder="Contoh: BPJS Kesehatan, Tunjangan Makan, Bonus Kinerja" required class="mt-1 block w-full border border-crewly-accent rounded-xl shadow-sm p-3 focus:ring-crewly-dark focus:border-crewly-dark"></textarea>
+                    </div>
+
+                    <!-- Kriteria & Gemini Button -->
+                    <div>
+                        <div class="flex justify-between items-end mb-1">
+                            <label for="deskripsi_kriteria" class="block text-sm font-medium text-crewly-dark">Deskripsi Kriteria (Kualifikasi Detail)</label>
+                            <!-- TOMBOL GEMINI: Menggunakan style btn-primary -->
+                            <button type="button" id="generate-jd-btn" class="flex items-center text-xs font-semibold px-3 py-1.5 rounded-full btn-primary disabled:opacity-50" title="Generate draft job description based on category">
+                                <svg id="jd-loader" class="animate-spin-slow h-4 w-4 mr-2 text-white hidden" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                <span id="jd-btn-text">✨ Saran Kriteria</span>
+                            </button>
+                        </div>
+                        <textarea id="deskripsi_kriteria" name="deskripsi_kriteria" rows="6" required class="mt-1 block w-full border border-crewly-accent rounded-xl shadow-sm p-3 focus:ring-crewly-dark focus:border-crewly-dark"></textarea>
+                        <p id="jd-message" class="text-sm mt-2 text-crewly-dark/70 hidden"></p>
+                    </div>
+
+                    <!-- TOMBOL FORM SUBMIT: Menggunakan style btn-accent -->
+                    <button type="submit" class="w-full px-6 py-4 text-xl font-bold rounded-xl btn-accent shadow-lg">
+                        Find Your Crew
+                    </button>
+                    <p id="form-message" class="text-center text-sm text-red-500 hidden"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- 6. Marquee/Scrolling Text -->
+        <section class="bg-crewly-dark py-4 overflow-hidden border-y-4 border-crewly-dark">
+            <div class="animate-scrolling-text">
+                <div class="marquee-content text-white text-3xl lg:text-5xl font-extrabold tracking-widest uppercase">
+                    <!-- Text is repeated multiple times for seamless looping -->
+                    <span class="px-8">hemat</span><span class="text-crewly-accent px-8">•</span><span class="px-8">cepat</span><span class="text-crewly-accent px-8">•</span><span class="px-8">murah</span><span class="text-crewly-accent px-8">•</span><span class="px-8">mudah</span><span class="text-crewly-accent px-8">•</span><span class="px-8">crewly.id</span><span class="text-crewly-accent px-8">!</span>
+                    <span class="px-8">hemat</span><span class="text-crewly-accent px-8">•</span><span class="px-8">cepat</span><span class="text-crewly-accent px-8">•</span><span class="px-8">murah</span><span class="text-crewly-accent px-8">•</span><span class="px-8">mudah</span><span class="text-crewly-accent px-8">•</span><span class="px-8">crewly.id</span><span class="text-crewly-accent px-8">!</span>
+                    <span class="px-8">hemat</span><span class="text-crewly-accent px-8">•</span><span class="px-8">cepat</span><span class="text-crewly-accent px-8">•</span><span class="px-8">murah</span><span class="text-crewly-accent px-8">•</span><span class="px-8">mudah</span><span class="text-crewly-accent px-8">•</span><span class="px-8">crewly.id</span><span class="text-crewly-accent px-8">!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FAQ Section (Accordion) -->
+        <section id="faq" class="py-16 lg:py-32 bg-white">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10">
+                    <h3 class="text-3xl lg:text-4xl font-bold mb-4 sm:mb-0">Pertanyaan Umum (FAQ)</h3>
+                    <!-- TOMBOL FAQ: Menggunakan style btn-primary -->
+                    <button type="button" id="generate-faq-btn" class="flex items-center text-sm font-semibold px-4 py-2 rounded-full btn-primary disabled:opacity-50">
+                        <svg id="faq-loader" class="animate-spin-slow h-4 w-4 mr-2 text-white hidden" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span id="faq-btn-text">✨ Tambah FAQ Baru</span>
+                    </button>
+                </div>
+                
+                <!-- FAQ Items -->
+                <div id="faq-accordion" class="space-y-4">
+                    <!-- Existing FAQ 1 -->
+                    <div class="border border-crewly-accent/50 rounded-xl overflow-hidden shadow-md">
+                        <button class="faq-toggle w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition duration-300">
+                            <span class="text-base lg:text-lg font-semibold text-crewly-dark">Berapa lama proses rekrutmen biasanya berlangsung?</span>
+                            <span class="faq-icon text-xl text-crewly-dark transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="faq-content p-5 bg-white hidden border-t border-crewly-accent/50">
+                            <p class="text-crewly-dark/80 text-sm">Proses rekrutmen kami dirancang untuk cepat, biasanya memakan waktu 1-3 minggu, tergantung pada kompleksitas kriteria yang Anda butuhkan dan ketersediaan kandidat.</p>
+                        </div>
+                    </div>
+                    <!-- Existing FAQ 2 -->
+                    <div class="border border-crewly-accent/50 rounded-xl overflow-hidden shadow-md">
+                        <button class="faq-toggle w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition duration-300">
+                            <span class="text-base lg:text-lg font-semibold text-crewly-dark">Apa saja yang termasuk dalam biaya kontrak Rp 5 Juta per tahun?</span>
+                            <span class="faq-icon text-xl text-crewly-dark transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="faq-content p-5 bg-white hidden border-t border-crewly-accent/50">
+                            <p class="text-crewly-dark/80 text-sm">Biaya tersebut mencakup seluruh proses mulai dari pelatihan dasar, seleksi kandidat yang ketat, hingga layanan *job hiring* eksklusif untuk memastikan Anda mendapatkan pekerja yang paling sesuai.</p>
+                        </div>
+                    </div>
+                    <!-- Existing FAQ 3 -->
+                    <div class="border border-crewly-accent/50 rounded-xl overflow-hidden shadow-md">
+                        <button class="faq-toggle w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition duration-300">
+                            <span class="text-base lg:text-lg font-semibold text-crewly-dark">Apakah Crewly.id menawarkan garansi untuk pekerja yang direkrut?</span>
+                            <span class="faq-icon text-xl text-crewly-dark transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="faq-content p-5 bg-white hidden border-t border-crewly-accent/50">
+                            <p class="text-crewly-dark/80 text-sm">Kami menjamin kualitas setiap talenta. Silakan hubungi admin kami melalui WhatsApp untuk mendiskusikan detail kebijakan garansi dan penggantian (jika ada).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Footer - Teks Kontras Tinggi -->
+    <footer class="bg-crewly-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <!-- Footer Links: Responsive grid and text size -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 border-b border-crewly-accent/30 pb-10 mb-10 text-sm lg:text-base">
+                
+                <!-- Brand Info -->
+                <div class="col-span-2 lg:col-span-1">
+                    <h4 class="text-2xl lg:text-3xl font-extrabold mb-4 text-white">Crewly.id</h4>
+                    <p class="text-gray-300 text-xs lg:text-sm">Agency Pekerja Pilihan, Solusi Cepat & Tepat.</p>
+                    <p class="mt-4 text-gray-300 text-xs lg:text-sm">Email: <a href="mailto:crewly.id@gmail.com" class="hover:text-white transition duration-200">crewly.id@gmail.com</a></p>
+                    <p class="text-gray-300 text-xs lg:text-sm">WhatsApp: <a href="https://wa.me/6285717377589" target="_blank" class="hover:text-white transition duration-200">085717377589</a></p>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h5 class="text-lg font-semibold mb-4 border-b border-gray-400 pb-1 text-white">Media Sosial</h5>
+                    <ul class="space-y-2 text-xs lg:text-sm">
+                        <li><a href="https://www.instagram.com/crewly.id" target="_blank" class="text-gray-300 hover:text-white transition duration-200">Instagram: crewly.id</a></li>
+                        <li><a href="https://www.facebook.com/Crewly.id" target="_blank" class="text-gray-300 hover:text-white transition duration-200">Facebook: Crewly id</a></li>
+                        <li><a href="https://www.tiktok.com/@crewly.id" target="_blank" class="text-gray-300 hover:text-white transition duration-200">Tiktok: crewly.id</a></li>
+                        <li><a href="https://www.linkedin.com/company/crewlyid" target="_blank" class="text-gray-300 hover:text-white transition duration-200">LinkedIn: crewly.id</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition duration-200">Snackvideo: crewly.id</a></li>
+                    </ul>
+                </div>
+
+                <!-- Other Platforms -->
+                <div>
+                    <h5 class="text-lg font-semibold mb-4 border-b border-gray-400 pb-1 text-white">Platform Lain</h5>
+                    <ul class="space-y-2 text-xs lg:text-sm">
+                        <li><a href="https://t.me/crewly_job" target="_blank" class="text-gray-300 hover:text-white transition duration-200">Telegram: crewly_job</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition duration-200">Glints: crewly.id</a></li>
+                        <li><a href="#hero" class="text-gray-300 hover:text-white transition duration-200">Tentang Kami</a></li>
+                        <li><a href="#faq" class="text-gray-300 hover:text-white transition duration-200">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center text-gray-500 text-xs lg:text-sm">
+                &copy; 2024 Crewly.id. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla JavaScript for Dynamics and Animations -->
+    <script>
+        // Gemini API Configuration
+        const apiKey = "";
+        const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent";
+        const WA_ADMIN_NUMBER = '6285717377589'; // WhatsApp number in international format
+
+        // Utility for API Calls with Exponential Backoff
+        async function exponentialBackoffFetch(url, options, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429 && response.ok) {
+                        return response;
+                    } else if (response.status === 429) {
+                        // Too Many Requests, retry with delay
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    } else {
+                        throw new Error(`API call failed with status: ${response.status}`);
+                    }
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+            throw new Error("API call failed after multiple retries.");
+        }
+
+        // --- Generic WhatsApp Handler ---
+        function openWhatsApp(message) {
+            const encodedMessage = encodeURIComponent(message);
+            const waURL = `https://wa.me/${WA_ADMIN_NUMBER}?text=${encodedMessage}`;
+            window.open(waURL, '_blank');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('navbar');
+            const hero = document.getElementById('hero');
+            const profileContainer = document.getElementById('profile-scroll-container');
+            const form = document.getElementById('crewly-form');
+            const formMessage = document.getElementById('form-message');
+            let faqToggles = document.querySelectorAll('.faq-toggle'); 
+            const faqAccordion = document.getElementById('faq-accordion');
+            const kategoriSelect = document.getElementById('kategori');
+            const generateJdBtn = document.getElementById('generate-jd-btn');
+            const jdLoader = document.getElementById('jd-loader');
+            const jdBtnText = document.getElementById('jd-btn-text');
+            const deskripsiKriteria = document.getElementById('deskripsi_kriteria');
+            const jdMessage = document.getElementById('jd-message');
+            const generateFaqBtn = document.getElementById('generate-faq-btn');
+            const faqLoader = document.getElementById('faq-loader');
+            const faqBtnText = document.getElementById('faq-btn-text');
+            
+            // Buttons
+            const ctaHeader = document.getElementById('cta-header');
+            const ctaHero = document.getElementById('cta-hero');
+            
+            // --- Re-fetch profile cards after script injection ---
+            const profileCards = document.querySelectorAll('.profile-card');
+
+
+            // --- WhatsApp Linking for Generic Buttons ---
+            const genericWAMessage = "Halo Crewly.id, saya tertarik dengan layanan rekrutmen Anda dan ingin bertanya lebih lanjut. Bisakah kita mulai diskusi?";
+
+            ctaHeader.addEventListener('click', () => {
+                openWhatsApp(genericWAMessage);
+            });
+
+            ctaHero.addEventListener('click', () => {
+                openWhatsApp(genericWAMessage);
+            });
+
+
+            // --- Helper to initialize/re-initialize FAQ listeners ---
+            function initFaqListeners() {
+                faqToggles = document.querySelectorAll('.faq-toggle');
+                faqToggles.forEach(toggle => {
+                    toggle.onclick = null; // Remove old listener if exists
+                    toggle.addEventListener('click', () => {
+                        const content = toggle.nextElementSibling;
+                        const icon = toggle.querySelector('.faq-icon');
+                        const isOpen = content.classList.contains('hidden');
+
+                        // Close all others
+                        document.querySelectorAll('.faq-content').forEach(c => {
+                            c.classList.add('hidden');
+                            c.style.maxHeight = '0';
+                        });
+                        document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+
+                        // Open/close the clicked one
+                        if (isOpen) {
+                            content.classList.remove('hidden');
+                            icon.textContent = '–';
+                            content.style.maxHeight = content.scrollHeight + 'px';
+                        } else {
+                            content.classList.add('hidden');
+                            icon.textContent = '+';
+                            content.style.maxHeight = '0';
+                        }
+                    });
+                });
+            }
+            initFaqListeners(); // Initial call
+
+
+            // --- 1. Vertical Parallax Effect (Hero & Navbar) ---
+            const handleScroll = () => {
+                const scrollY = window.scrollY;
+                const heroSpeed = parseFloat(hero.getAttribute('data-speed'));
+
+                // Hero Parallax (background movement)
+                hero.style.backgroundPositionY = `${scrollY * heroSpeed}px`;
+                
+                // Navbar Shadow/Visibility
+                if (scrollY > 50) {
+                    navbar.classList.add('lg:w-[90%]');
+                    navbar.classList.remove('lg:w-[80%]');
+                } else {
+                    navbar.classList.remove('lg:w-[90%]');
+                    navbar.classList.add('lg:w-[80%]');
+                }
+            };
+            
+            // --- 2. Horizontal Parallax Effect (Profile Cards) ---
+            const handleProfileScroll = () => {
+                if (!profileContainer) return;
+
+                const containerRect = profileContainer.getBoundingClientRect();
+                const containerScrollLeft = profileContainer.scrollLeft;
+                
+                profileCards.forEach(card => {
+                    const cardOffset = parseFloat(card.getAttribute('data-offset')) / 5; 
+                    const cardRect = card.getBoundingClientRect();
+                    
+                    const relativePos = (cardRect.left + cardRect.width / 2) - (containerRect.width / 2);
+                    const transformValue = relativePos * 0.05; 
+                    
+                    // Apply subtle 3D and scroll effect
+                    card.style.transform = `scale(1.0) rotateY(${transformValue}deg) translateX(${cardOffset - containerScrollLeft * 0.1}px)`;
+                });
+            };
+
+            // --- 3. WhatsApp Form Submission (Detailed Message) ---
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Get form data
+                const data = new FormData(form);
+                
+                // New Fields
+                const lokasiPerusahaan = data.get('lokasi_perusahaan');
+                const lulusan = data.get('lulusan');
+                const gajiNominal = data.get('gaji_nominal');
+                const fasilitas = data.get('fasilitas');
+
+                // Existing Fields
+                const companyName = data.get('nama_perusahaan');
+                const contact = data.get('kontak');
+                const ownerName = data.get('nama_pemilik');
+                const category = data.get('kategori');
+                const gender = data.get('gender');
+                const quantity = data.get('jumlah_dibutuhkan');
+                const criteria = data.get('deskripsi_kriteria');
+
+                // Format Gaji to IDR (simple formatting)
+                const gajiValue = gajiNominal ? parseFloat(gajiNominal) : 0;
+                const formattedGaji = new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    minimumFractionDigits: 0
+                }).format(gajiValue);
+
+                let message = `*Permintaan Rekrutmen Baru dari Crewly.id*%0A%0A`;
+                message += `*Nama Perusahaan:* ${companyName}%0A`;
+                message += `*Lokasi Perusahaan:* ${lokasiPerusahaan}%0A`;
+                message += `*Nama PIC/Pemilik:* ${ownerName}%0A`;
+                message += `*Kontak Perusahaan:* ${contact}%0A%0A`;
+                
+                message += `*-- Detail Pekerjaan --*%0A`;
+                message += `*Kategori Pekerjaan:* ${category}%0A`;
+                message += `*Minimum Lulusan:* ${lulusan}%0A`;
+                message += `*Kriteria Gender:* ${gender}%0A`;
+                message += `*Jumlah Dibutuhkan:* ${quantity}%0A`;
+                message += `*Nominal Gaji:* ${formattedGaji} / Bulan%0A`;
+                message += `*Fasilitas:* ${fasilitas || 'Tidak dicantumkan'}%0A%0A`;
+                message += `*Deskripsi Kriteria:*%0A${criteria}%0A%0A`;
+                message += `_Mohon segera diproses, terima kasih._`;
+
+                openWhatsApp(message);
+                
+                // Show success/processing message
+                formMessage.textContent = 'Mengalihkan ke WhatsApp Admin...';
+                formMessage.classList.remove('text-red-500', 'hidden');
+                formMessage.classList.add('text-green-600');
+                
+                // Clear form after submission
+                form.reset();
+                deskripsiKriteria.value = ''; 
+                
+                setTimeout(() => {
+                    formMessage.classList.add('hidden');
+                }, 5000);
+            });
+            
+            // --- 4. Gemini Feature: Generate Job Description ---
+            generateJdBtn.addEventListener('click', async () => {
+                const category = kategoriSelect.value;
+                const lulusan = document.getElementById('lulusan').value;
+                const quantity = document.getElementById('jumlah_dibutuhkan').value || 1;
+
+                if (!category) {
+                    jdMessage.textContent = '⚠️ Pilih Kategori Pekerjaan terlebih dahulu!';
+                    jdMessage.classList.remove('hidden');
+                    return;
+                }
+
+                // UI Loading State
+                generateJdBtn.disabled = true;
+                jdLoader.classList.remove('hidden');
+                jdBtnText.textContent = 'Menganalisis...';
+                jdMessage.textContent = 'Sedang membuat draf kriteria profesional...';
+                jdMessage.classList.remove('hidden');
+                jdMessage.classList.remove('text-red-500', 'text-green-600');
+                jdMessage.classList.add('text-crewly-dark/70');
+
+                try {
+                    const systemPrompt = "Anda adalah seorang HR Specialist dan rekruter profesional di Indonesia. Tugas Anda adalah membuat draf Kriteria Deskripsi Pekerjaan (Job Description) yang singkat, jelas, dan menarik dalam Bahasa Indonesia. Fokus pada kualifikasi, tanggung jawab utama, dan skill yang dibutuhkan. Sertakan kualifikasi minimum lulusan yang dipilih. Gunakan format list bullet point. Jangan sertakan nama perusahaan.";
+                    const userQuery = `Buatkan draf deskripsi kriteria pekerjaan untuk posisi: ${category}. Minimum pendidikan: ${lulusan}. Dibutuhkan ${quantity} orang.`;
+
+                    const payload = {
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                    };
+
+                    const response = await exponentialBackoffFetch(`${apiUrl}?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const generatedText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                    if (generatedText) {
+                        deskripsiKriteria.value = generatedText;
+                        jdMessage.textContent = `✅ Draf kriteria untuk ${category} berhasil dibuat. Silakan edit jika perlu.`;
+                        jdMessage.classList.remove('text-crewly-dark/70');
+                        jdMessage.classList.add('text-green-600');
+                    } else {
+                        throw new Error("Respons API kosong atau tidak valid.");
+                    }
+
+                } catch (error) {
+                    console.error("Gemini JD Generation Error:", error);
+                    jdMessage.textContent = '❌ Gagal membuat saran kriteria. Coba lagi atau isi manual.';
+                    jdMessage.classList.remove('text-crewly-dark/70');
+                    jdMessage.classList.add('text-red-500');
+                } finally {
+                    // UI Reset State
+                    generateJdBtn.disabled = false;
+                    jdLoader.classList.add('hidden');
+                    jdBtnText.textContent = '✨ Saran Kriteria';
+                }
+            });
+
+            // --- 5. Gemini Feature: Dynamic FAQ Generator ---
+            generateFaqBtn.addEventListener('click', async () => {
+                // UI Loading State
+                generateFaqBtn.disabled = true;
+                faqLoader.classList.remove('hidden');
+                faqBtnText.textContent = 'Memuat...';
+                
+                try {
+                    const systemPrompt = "Anda adalah customer support Crewly.id. Buatkan 2 pertanyaan dan jawaban (FAQ) baru yang sangat relevan dan profesional tentang layanan rekrutmen agency, proses, atau biaya, dalam Bahasa Indonesia. Berikan hasilnya dalam format JSON ARRAY dengan properti 'question' dan 'answer'.";
+                    const userQuery = "Buatkan 2 FAQ baru yang belum ada di halaman ini.";
+
+                    const payload = {
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        generationConfig: {
+                            responseMimeType: "application/json",
+                            responseSchema: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        "question": { "type": "STRING" },
+                                        "answer": { "type": "STRING" }
+                                    },
+                                    "propertyOrdering": ["question", "answer"]
+                                }
+                            }
+                        }
+                    };
+
+                    const response = await exponentialBackoffFetch(`${apiUrl}?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const jsonString = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    const newFaqs = JSON.parse(jsonString);
+
+                    if (Array.isArray(newFaqs) && newFaqs.length > 0) {
+                        newFaqs.forEach(faq => {
+                            const newFaqItem = document.createElement('div');
+                            newFaqItem.className = 'border border-crewly-accent/50 rounded-xl overflow-hidden shadow-md bg-yellow-50/50 transition-all duration-500'; // Subtle highlight for new item
+                            newFaqItem.innerHTML = `
+                                <button class="faq-toggle w-full flex justify-between items-center p-5 bg-yellow-100 hover:bg-yellow-200 transition duration-300">
+                                    <span class="text-base lg:text-lg font-semibold text-crewly-dark">${faq.question}</span>
+                                    <span class="faq-icon text-xl text-crewly-dark transform transition-transform duration-300">+</span>
+                                </button>
+                                <div class="faq-content p-5 bg-white hidden border-t border-crewly-accent/50">
+                                    <p class="text-crewly-dark/80 text-sm">${faq.answer}</p>
+                                </div>
+                            `;
+                            faqAccordion.appendChild(newFaqItem);
+                        });
+                        initFaqListeners(); // Re-initialize listeners for new items
+                        faqBtnText.textContent = `✨ ${newFaqs.length} FAQ ditambahkan!`;
+                        setTimeout(() => {
+                            faqBtnText.textContent = '✨ Tambah FAQ Baru';
+                        }, 3000);
+                    } else {
+                        throw new Error("Respons API JSON kosong atau tidak valid.");
+                    }
+
+                } catch (error) {
+                    console.error("Gemini FAQ Generation Error:", error);
+                    faqBtnText.textContent = '❌ Gagal memuat FAQ.';
+                    setTimeout(() => {
+                        faqBtnText.textContent = '✨ Tambah FAQ Baru';
+                    }, 3000);
+                } finally {
+                    // UI Reset State
+                    generateFaqBtn.disabled = false;
+                    faqLoader.classList.add('hidden');
+                }
+            });
+
+
+            // Attach Scroll Listeners
+            window.addEventListener('scroll', handleScroll);
+            profileContainer.addEventListener('scroll', handleProfileScroll);
+            
+            // Initial calls
+            handleScroll();
+            handleProfileScroll();
+        });
+    </script>
+</body>
+</html>
